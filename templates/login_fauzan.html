@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - Fauzan</title>
+    <style>
+        body { font-family: Arial; background: #f4f4f4; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .login-box { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 300px; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #28a745; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h2 style="text-align:center">Login TA Fauzan</h2>
+        {% with msgs = get_flashed_messages() %}{% if msgs %}{% for m in msgs %}<p style="color:red">{{m}}</p>{% endfor %}{% endif %}{% endwith %}
+        <form method="POST">
+            <input type="text" name="username_fauzan" placeholder="Username" required>
+            <input type="password" name="password_fauzan" placeholder="Password" required>
+            <button type="submit">LOGIN</button>
+        </form>
+    </div>
+</body>
+</html>

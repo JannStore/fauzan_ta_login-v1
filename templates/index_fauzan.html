@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistem Jadwal - Fauzan Aby Pratama</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f4f7f6; margin: 0; padding: 0; }
+        .navbar { background: #007bff; color: white; padding: 15px 50px; display: flex; justify-content: space-between; align-items: center; }
+        .container { max-width: 800px; margin: 30px auto; padding: 0 20px; }
+        .card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 30px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 8px; color: #333; }
+        .form-group input, .form-group select { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; font-size: 14px; }
+        .btn-submit { background: #28a745; color: white; border: none; padding: 15px; width: 100%; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background 0.3s; }
+        .btn-submit:hover { background: #218838; }
+        .alert { padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center; font-weight: bold; }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .danger { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; }
+        th, td { padding: 12px; border: 1px solid #eee; text-align: left; }
+        th { background: #007bff; color: white; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div style="font-size: 1.2rem; font-weight: bold;">Jadwal Pelajaran</div>
+        <a href="/logout_fauzan" style="color: white; text-decoration: none; border: 1px solid white; padding: 5px 15px; border-radius: 5px;">Logout</a>
+    </div>
+
+    <div class="container">
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for msg in messages %}
+              <div class="alert {% if 'Berhasil' in msg %}success{% else %}danger{% endif %}">{{ msg }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <div class="card">
+            <h2 style="margin-top: 0; text-align: center; color: #007bff;">Tambah Jadwal Baru</h2>
+            <form action="/simpan_jadwal_fauzan" method="POST">
+                <div class="form-group">
+                    <label>Pilih Hari:</label>
+                    <select name="hari_fauzan">
+                        <option>Senin</option><option>Selasa</option><option>Rabu</option><option>Kamis</option><option>Jumat</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Jam Mulai:</label><input type="time" name="jam_mulai_fauzan" required></div>
+                <div class="form-group"><label>Jam Selesai:</label><input type="time" name="jam_selesai_fauzan" required></div>
+                <div class="form-group">
+                    <label>Mata Pelajaran:</label>
+                    <select name="id_mapel_fauzan">
+                        {% for m in mapels_fauzan %}<option value="{{m[0]}}">{{m[1]}}</option>{% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Guru Pengajar:</label>
+                    <select name="id_guru_fauzan">
+                        {% for g in gurus_fauzan %}<option value="{{g[0]}}">{{g[1]}}</option>{% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Kelas:</label>
+                    <select name="id_kelas_fauzan">
+                        {% for k in kelas_fauzan %}<option value="{{k[0]}}">{{k[1]}}</option>{% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Ruangan:</label>
+                    <select name="id_ruangan_fauzan">
+                        {% for r in ruangans_fauzan %}<option value="{{r[0]}}">{{r[1]}}</option>{% endfor %}
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">SIMPAN JADWAL</button>
+            </form>
+        </div>
+
+        <div class="card" style="overflow-x: auto;">
+            <h3>Daftar Jadwal</h3>
+            <table>
+                <thead><tr><th>Hari</th><th>Jam</th><th>Mapel</th><th>Guru</th><th>Ruang</th><th>Aksi</th></tr></thead>
+                <tbody>
+                    {% for j in jadwal_fauzan %}
+                    <tr>
+                        <td>{{ j[1] }}</td><td>{{ j[2] }}-{{ j[3] }}</td><td>{{ j[4] }}</td><td>{{ j[5] }}</td><td>{{ j[7] }}</td>
+                        <td><a href="/hapus_jadwal_fauzan/{{j[0]}}" style="color:red; text-decoration:none;" onclick="return confirm('Hapus jadwal?')">Hapus</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
